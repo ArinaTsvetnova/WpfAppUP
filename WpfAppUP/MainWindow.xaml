@@ -1,0 +1,26 @@
+﻿<Window x:Class="WpfAppUP.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:WpfAppUP"
+        mc:Ignorable="d"
+        Title="Обувь" Height="450" Width="800">
+    <Grid Background="#7FFF00">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+            <Image Grid.Row="0" Source="/Images/icon.ico" Height="40" Margin="5"/>
+            <TextBlock Grid.Row="0" Text="Обувь" Margin="5" FontSize="35"/>
+        </StackPanel>
+        <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" Grid.Row="0">
+            <TextBlock x:Name="fio" Margin="5" VerticalAlignment="Center"/>
+            <Button x:Name="Products" Content="Добавить товар" Margin="5" Click="Products_Click" Visibility="Collapsed"/>
+            <Button x:Name="Orders" Content="Список заказов" Width="120" Margin="5" Click="Orders_Click" Visibility="Collapsed"/>
+            <Button x:Name="Reg" Content="Назад" Margin="5" Click="Reg_Click"/>
+        </StackPanel>
+        <Frame x:Name="MainFrame" Grid.Row="1" Source="Pages/AutorizationPage.xaml" NavigationUIVisibility="Hidden" Navigated="MainFrame_Navigated"/>
+    </Grid>
+</Window>
