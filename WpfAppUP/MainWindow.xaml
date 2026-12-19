@@ -19,6 +19,7 @@
             <TextBlock x:Name="fio" Margin="5" VerticalAlignment="Center"/>
             <Button x:Name="Products" Content="Добавить товар" Margin="5" Click="Products_Click" Visibility="Collapsed"/>
             <Button x:Name="Orders" Content="Список заказов" Width="120" Margin="5" Click="Orders_Click" Visibility="Collapsed"/>
+            <Button x:Name="Prod" Content="Список товаров" Width="120" Margin="5" Click="Prod_Click"  Visibility="Collapsed"/>
             <Button x:Name="Reg" Content="Назад" Margin="5" Click="Reg_Click"/>
         </StackPanel>
         <Frame x:Name="MainFrame" Grid.Row="1" Source="Pages/AutorizationPage.xaml" NavigationUIVisibility="Hidden" Navigated="MainFrame_Navigated"/>

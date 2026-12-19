@@ -36,10 +36,28 @@ namespace WpfAppUP
                 fio.Visibility = Visibility.Collapsed;
                 Products.Visibility = Visibility.Collapsed;
                 Orders.Visibility = Visibility.Collapsed;
+                Prod.Visibility = Visibility.Collapsed;
+            }
+            else if (e.Content is Pages.OrderPage)
+            {
+                fio.Visibility = Visibility.Visible;
+                Reg.Visibility = Visibility.Visible;
+                fio.Text = CurrentUser.NowUser.Name;
+                if (CurrentUser.NowUser.IDRole == 1)
+                {
+                    Products.Visibility = Visibility.Visible;
+                    Orders.Visibility = Visibility.Collapsed;
+                    Prod.Visibility = Visibility.Visible;
+                }
+                else if (CurrentUser.NowUser.IDRole == 2)
+                {
+                    Orders.Visibility = Visibility.Visible;
+                }
             }
             else
             {
                 Reg.Visibility = Visibility.Visible;
+                Prod.Visibility = Visibility.Collapsed;
                 if (CurrentUser.NowUser != null)
                 {
                     fio.Visibility = Visibility.Visible;
@@ -84,6 +102,11 @@ namespace WpfAppUP
         private void Orders_Click(object sender, RoutedEventArgs e)
         {
             MainFrame.Navigate(new OrderPage());
+        }
+
+        private void Prod_Click(object sender, RoutedEventArgs e)
+        {
+            MainFrame.Navigate(new ProductPage());
         }
     }
 }
