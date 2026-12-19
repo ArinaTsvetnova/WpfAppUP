@@ -83,7 +83,7 @@ namespace WpfAppUP
 
         private void Orders_Click(object sender, RoutedEventArgs e)
         {
-            //MainFrame.Navigate(new OrdersPage());
+            MainFrame.Navigate(new OrderPage());
         }
     }
 }

@@ -5,6 +5,7 @@ using System.ComponentModel;
 using System.Linq;
 using System.Windows;
 using System.Windows.Controls;
+using System.Windows.Input;
 using System.Windows.Navigation;
 using WpfAppUP.Models;
 
@@ -72,57 +73,67 @@ namespace WpfAppUP.Pages
         }
         private void Save_Click(object sender, RoutedEventArgs e)
         {
-            if (Name.Text != selectProduct.Name)
+            int a = 0;
+            if (Article.Text != product.Artikl) { product.Artikl = Article.Text; a++; }
+            if (Name.Text != product.Name) { product.Name = Name.Text; a++; }
+            if (Description.Text != product.Discription) { product.Discription = Description.Text; a++; }
+            if (Unit.Text != product.Unit) { product.Unit = Unit.Text; a++; }
+
+            if (float.TryParse(Price.Text, out float np) && np != product.Price)
+            { product.Price = np; a++; }
+
+            if (float.TryParse(Sale.Text, out float ns) && ns != product.Sale)
+            { product.Sale = ns; a++; }
+
+            if (idtype != product.IDType) { product.IDType = idtype; a++; }
+
+            if (idmaker != product.IDFabricator) { product.IDFabricator = idmaker; a++; }
+
+            if (idprovider != product.IDProvider) { product.IDProvider = idprovider; a++; }
+
+            if (!string.IsNullOrWhiteSpace(filename)) { product.ImageP = filename; a++; }
+
+            foreach (var item in sizeItems)
             {
-                selectProduct.Name = Name.Text;
-                Core.Context.SaveChanges();
-            }
-            if (Unit.Text != selectProduct.Unit)
-            {
-                selectProduct.Unit = Unit.Text;
-                Core.Context.SaveChanges();
-            }
-            if (int.TryParse(Price.Text, out int result))
-            {
-                if (Convert.ToInt32(Price.Text) != selectProduct.Price)
+                var existing = Core.Context.SizeProduct
+                    .FirstOrDefault(sp => sp.IDProduct == product.ID && sp.IDSize == item.Sz.ID);
+
+                if (existing != null)
                 {
-                    selectProduct.Price = Convert.ToInt32(Price.Text);
-                    Core.Context.SaveChanges();
+                    if (item.Count != existing.Count)
+                    { existing.Count = item.Count; a++; }
+
+                    if (item.Count == 0)
+                    { Core.Context.SizeProduct.Remove(existing); a++; }
                 }
+                else if (item.Count > 0)
+                {
+                    Core.Context.SizeProduct.Add(new SizeProduct
+                    {
+                        IDProduct = product.ID,
+                        IDSize = item.Sz.ID,
+                        Count = item.Count
+                    });
+                    a++;
+                }
+            }
+
+            if (a > 0)
+            {
+                Core.Context.SaveChanges();
+                MessageHelp.ShowInfo("Информация сохранена");
+                NavigationService.Navigate(new ProductPage());
             }
             else
             {
-                MessageBox.Show("Введите число, а не текст!");
+                MessageHelp.ShowWarning("Нет изменений");
             }
-            if (Convert.ToInt32(Sale.Text) != selectProduct.Sale)
-            {
-                selectProduct.Sale = Convert.ToInt32(Sale.Text);
-                Core.Context.SaveChanges();
-            }
-            if (Description.Text != selectProduct.Discription)
-            {
-                selectProduct.Discription = Description.Text;
-                Core.Context.SaveChanges();
-            }
-            if (idtype != selectProduct.IDType)
-            {
-                selectProduct.IDType = idtype;
-                Core.Context.SaveChanges();
-            }
-            if (idmaker != selectProduct.IDFabricator)
-            {
-                selectProduct.IDFabricator = idmaker;
-                Core.Context.SaveChanges();
-            }
-            if (idprovider != selectProduct.IDProvider)
-            {
-                selectProduct.IDProvider = idprovider;
-                Core.Context.SaveChanges();
-            }
-            selectProduct.ImageP = filename;
-            MessageBox.Show("Изменения сохранены!");
-            NavigationService.Navigate(new ProductPage());
         }
+        private void NumberValidationTextBox(object sender, TextCompositionEventArgs e)
+        {
+            e.Handled = !int.TryParse(e.Text, out _);
+        }
+
 
         private void Foto_Click(object sender, RoutedEventArgs e)
         {

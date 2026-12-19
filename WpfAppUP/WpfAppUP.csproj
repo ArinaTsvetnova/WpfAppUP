@@ -81,6 +81,7 @@
     <Compile Include="Models\Foto.cs" />
     <Compile Include="Models\MessageHelp.cs" />
     <Compile Include="Models\Ssort.cs" />
+    <Compile Include="Models\Status.cs" />
     <Compile Include="Models\Triggers.cs" />
     <Compile Include="Order.cs">
       <DependentUpon>Model.tt</DependentUpon>
@@ -88,14 +89,20 @@
     <Compile Include="OrderProduct.cs">
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
-    <Compile Include="Pages\AdminPage.xaml.cs">
-      <DependentUpon>AdminPage.xaml</DependentUpon>
+    <Compile Include="Pages\ChangeOrderPage.xaml.cs">
+      <DependentUpon>ChangeOrderPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Pages\ChangeProductPage.xaml.cs">
       <DependentUpon>ChangeProductPage.xaml</DependentUpon>
     </Compile>
+    <Compile Include="Pages\NewOrderPage.xaml.cs">
+      <DependentUpon>NewOrderPage.xaml</DependentUpon>
+    </Compile>
     <Compile Include="Pages\NewProductPage.xaml.cs">
       <DependentUpon>NewProductPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\OrderPage.xaml.cs">
+      <DependentUpon>OrderPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Pages\ProductPage.xaml.cs">
       <DependentUpon>ProductPage.xaml</DependentUpon>
@@ -143,11 +150,11 @@
       <DependentUpon>MainWindow.xaml</DependentUpon>
       <SubType>Code</SubType>
     </Compile>
-    <Page Include="Pages\AdminPage.xaml">
+    <Page Include="Pages\AutorizationPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
-    <Page Include="Pages\AutorizationPage.xaml">
+    <Page Include="Pages\ChangeOrderPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
@@ -155,7 +162,15 @@
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>
+    <Page Include="Pages\NewOrderPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
     <Page Include="Pages\NewProductPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\OrderPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

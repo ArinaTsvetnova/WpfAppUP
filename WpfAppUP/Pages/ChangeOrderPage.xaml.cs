@@ -16,13 +16,18 @@ using System.Windows.Shapes;
 namespace WpfAppUP.Pages
 {
     /// <summary>
-    /// Логика взаимодействия для AdminPage.xaml
+    /// Логика взаимодействия для ChangeOrderPage.xaml
     /// </summary>
-    public partial class AdminPage : Page
+    public partial class ChangeOrderPage : Page
     {
-        public AdminPage()
+        public Order order { get; set; }
+        List<User> users = Core.Context.User.ToList();
+        List<Point> point = Core.Context.Point.ToList();
+        public ChangeOrderPage(Order o)
         {
+            order = o;
             InitializeComponent();
+            
         }
     }
 }
