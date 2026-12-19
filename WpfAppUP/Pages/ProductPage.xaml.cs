@@ -111,16 +111,7 @@ namespace WpfAppUP.Pages
         {
             ApplyFilters();
         }
-        public int TotalCount
-        {
-            get
-            {
-                if (SizeProduct == null)
-                    return 0;
-
-                return SizeProduct.Sum(s => s.Count);
-            }
-        }
+        
 
         private void Change_Click(object sender, RoutedEventArgs e)
         {
@@ -141,7 +132,7 @@ namespace WpfAppUP.Pages
                 {
                     MessageBox.Show("Товар недоступен, попробуйте зайти позднее");
                 }
-                //NavigationService.Navigate(new ChangeProductPage(selectProduct));
+                NavigationService.Navigate(new ChangeProductPage(selectProduct));
             }
         }
         public void Load()

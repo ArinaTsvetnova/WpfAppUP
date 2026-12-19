@@ -10,10 +10,20 @@ namespace WpfAppUP
     {
         public bool bigsale { get => Sale > 15; }
         public bool notsale { get => Sale != 0; }
-        public bool ccount { get => SizeProduct.Count == 0; }
+        public bool ccount { get => TotalCount == 0; }
         public double NewPrice
         {
             get { return Price * (100 - Sale) / 100; }
+        }
+        public int TotalCount
+        {
+            get
+            {
+                if (SizeProduct == null)
+                    return 0;
+
+                return SizeProduct.Sum(s => s.Count);
+            }
         }
     }
 }

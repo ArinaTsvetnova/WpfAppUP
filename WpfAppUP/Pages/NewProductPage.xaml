@@ -14,98 +14,86 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <TextBlock Grid.Row="0" Text="Добавить товар" FontSize="30" HorizontalAlignment="Center"/>
-        <ScrollViewer Grid.Row="1" 
-  VerticalScrollBarVisibility="Auto" 
-  HorizontalScrollBarVisibility="Disabled">
-        <StackPanel Grid.Row="1" HorizontalAlignment="Left" Margin="5">
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Text="Артикул:" Margin="5"/>
-                <TextBox x:Name="Article" ToolTip="Введите артикул продукта"/>
-            </StackPanel>
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled">
+            <StackPanel Grid.Row="1" HorizontalAlignment="Left" Margin="5">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Артикул:" Margin="5"/>
+                    <TextBox x:Name="Article" ToolTip="Введите артикул продукта"/>
+                </StackPanel>
 
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Text="Изображение:" Margin="5"/>
-                <Button x:Name="Foto" Content="Выбрать фото" Click="Foto_Click"/>
-            </StackPanel>
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Text="Название продукта:" Margin="5"/>
-                <TextBox x:Name="Name" ToolTip="Введите названиие продукта"/>
-            </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Изображение:" Margin="5"/>
+                    <Button x:Name="Foto" Content="Выбрать фото" Click="Foto_Click"/>
+                </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Название продукта:" Margin="5"/>
+                    <TextBox x:Name="Name" ToolTip="Введите названиие продукта"/>
+                </StackPanel>
 
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Text="Категория продукта:" Margin="5"/>
-                <ComboBox x:Name="Type" Height="40" Width="100" SelectionChanged="Type_SelectionChanged"/>
-            </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Категория продукта:" Margin="5"/>
+                    <ComboBox x:Name="Type" Height="40" Width="100" SelectionChanged="Type_SelectionChanged"/>
+                </StackPanel>
 
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Text="Описание продукта:" Margin="5"/>
-                <TextBox x:Name="Description" TextWrapping="Wrap" ToolTip="Введите описание продукта"/>
-            </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Описание продукта:" Margin="5"/>
+                    <TextBox x:Name="Description" TextWrapping="Wrap" ToolTip="Введите описание продукта"/>
+                </StackPanel>
 
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Text="Производитель продукта:" Margin="5"/>
-                <ComboBox x:Name="Maker" Height="40" Width="100" SelectionChanged="Maker_SelectionChanged"/>
-            </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Производитель продукта:" Margin="5"/>
+                    <ComboBox x:Name="Maker" Height="40" Width="100" SelectionChanged="Maker_SelectionChanged"/>
+                </StackPanel>
 
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Text="Поставщик продукта:" Margin="5"/>
-                <ComboBox x:Name="Provider" Height="40" Width="100" SelectionChanged="Provider_SelectionChanged"/>
-            </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Поставщик продукта:" Margin="5"/>
+                    <ComboBox x:Name="Provider" Height="40" Width="100" SelectionChanged="Provider_SelectionChanged"/>
+                </StackPanel>
 
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Text="Цена продукта:" Margin="5"/>
-                <TextBox x:Name="Price" Margin="2" ToolTip="Введите числом цену продукта"/>
-            </StackPanel>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Цена продукта:" Margin="5"/>
+                    <TextBox x:Name="Price" Margin="2" ToolTip="Введите числом цену продукта"/>
+                </StackPanel>
 
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Text="Мера счёта продукта:" Margin="5"/>
-                <TextBox x:Name="Unit" ToolTip="Введите меру счёта продукта"/>
-            </StackPanel>
-            <StackPanel>
-                <TextBlock Text="Количество продукта на складе:" Margin="5"/>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <TextBlock Text="36" Width="35" Height="35"/>
-                    <TextBox x:Name="Count1" ToolTip="Введите числом количество продукта" Width="35" Height="35"/>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Мера счёта продукта:" Margin="5"/>
+                    <TextBox x:Name="Unit" ToolTip="Введите меру счёта продукта"/>
                 </StackPanel>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <TextBlock Text="37" Width="35" Height="35"/>
-                    <TextBox x:Name="Count2" ToolTip="Введите числом количество продукта" Width="35" Height="35"/>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Размерная линейка:" Margin="5"/>
+                    <TextBox x:Name="SizeLine" Margin="2"/>
                 </StackPanel>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <TextBlock Text="38" Width="35" Height="35"/>
-                    <TextBox x:Name="Count3" ToolTip="Введите числом количество продукта" Width="35" Height="35"/>
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="Действующая скидка:" Margin="5"/>
+                    <TextBox x:Name="Sale" ToolTip="Введите числом скидку продукта"/>
                 </StackPanel>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <TextBlock Text="39" Width="35" Height="35"/>
-                    <TextBox x:Name="Count4" ToolTip="Введите числом количество продукта" Width="35" Height="35"/>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <TextBlock Text="40" Width="35" Height="35"/>
-                    <TextBox x:Name="Count5" ToolTip="Введите числом количество продукта" Width="35" Height="35"/>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <TextBlock Text="41" Width="35" Height="35"/>
-                    <TextBox x:Name="Count6" ToolTip="Введите числом количество продукта" Width="35" Height="35"/>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <TextBlock Text="42" Width="35" Height="35"/>
-                    <TextBox x:Name="Count7" ToolTip="Введите числом количество продукта" Width="35" Height="35"/>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <TextBlock Text="43" Width="35" Height="35"/>
-                    <TextBox x:Name="Count8" ToolTip="Введите числом количество продукта" Width="35" Height="35"/>
-                </StackPanel>
-                <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
-                    <TextBlock Text="44" Width="35" Height="35"/>
-                    <TextBox x:Name="Count9" ToolTip="Введите числом количество продукта" Width="35" Height="35"/>
+                <TextBlock Text="Размеры и количество:"  Margin="2"  Grid.Row="5" Grid.Column="0"  FontSize="20" HorizontalAlignment="Right"/>
+                <ListView x:Name="SizeList" Height="200" Grid.Row="5" Grid.Column="1" HorizontalAlignment="Left" Margin="2" Width="400">
+                    <ListView.View>
+                        <GridView>
+                            <GridViewColumn Header="Размер" Width="100">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBlock Text="{Binding Size.Size1}" VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                            <GridViewColumn Header="Количество" Width="150">
+                                <GridViewColumn.CellTemplate>
+                                    <DataTemplate>
+                                        <TextBox Text="{Binding Count, UpdateSourceTrigger=PropertyChanged}" 
+                                 Width="100" VerticalAlignment="Center"/>
+                                    </DataTemplate>
+                                </GridViewColumn.CellTemplate>
+                            </GridViewColumn>
+                        </GridView>
+                    </ListView.View>
+                </ListView>
+                <StackPanel Orientation="Horizontal" Margin="2" HorizontalAlignment="Center">
+                    <Button x:Name="Back" Content="Назад" Margin="2" FontSize="20" Click="Back_Click"/>
+                    <Button x:Name="Save" Content="Сохранить" Margin="2" FontSize="20" Click="Save_Click"/>
                 </StackPanel>
             </StackPanel>
-            <StackPanel Orientation="Horizontal">
-                <TextBlock Text="Действующая скидка:" Margin="5"/>
-                <TextBox x:Name="Sale" ToolTip="Введите числом скидку продукта"/>
-            </StackPanel>
-            <Button Grid.Row="1" x:Name="Save" Content="Сохранить" Margin="5" Click="Save_Click"/>
-        </StackPanel>
         </ScrollViewer>
     </Grid>
 </Page>

@@ -78,7 +78,7 @@ namespace WpfAppUP
 
         private void Products_Click(object sender, RoutedEventArgs e)
         {
-            //MainFrame.Navigate(new ProductsPage());
+            MainFrame.Navigate(new NewProductPage());
         }
 
         private void Orders_Click(object sender, RoutedEventArgs e)

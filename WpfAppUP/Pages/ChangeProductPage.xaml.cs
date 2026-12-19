@@ -1,18 +1,12 @@
 ﻿using Microsoft.Win32;
 using System;
 using System.Collections.Generic;
+using System.ComponentModel;
 using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows;
 using System.Windows.Controls;
-using System.Windows.Data;
-using System.Windows.Documents;
-using System.Windows.Input;
-using System.Windows.Media;
-using System.Windows.Media.Imaging;
 using System.Windows.Navigation;
-using System.Windows.Shapes;
+using WpfAppUP.Models;
 
 namespace WpfAppUP.Pages
 {
@@ -26,20 +20,24 @@ namespace WpfAppUP.Pages
         public int idtype;
         public int idmaker;
         public int idprovider;
-        public string filename;
         List<Type> producttipes;
-        List <Fabricator> fabricator;
+        List<Fabricator> fabricator;
         List<Provider> providers;
+        List<Size> sizes = Core.Context.Size.ToList();
+        string filename = "";
+        List<SizeCountRow> sizeItems = new List<SizeCountRow>();
         public ChangeProductPage(Product p)
         {
+
             selectProduct = p;
             product = p;
             InitializeComponent();
-            ID.Text = p.ID.ToString();
+            ID.Text = product.ID.ToString();
             Name.Text = p.Name;
             Description.Text = p.Discription;
-
+            Article.Text = p.Artikl;
             producttipes = Core.Context.Type.ToList();
+            SizeLine.Text = p.SizeLine;
             Type.ItemsSource = producttipes;
             Type.DisplayMemberPath = "Name";
             Type.SelectedIndex = selectProduct.IDType - 1;
@@ -58,6 +56,19 @@ namespace WpfAppUP.Pages
             Unit.Text = p.Unit.ToString();
 
             Sale.Text = p.Sale.ToString();
+            foreach (var size in sizes)
+            {
+                var existing = Core.Context.SizeProduct
+                    .FirstOrDefault(sp => sp.IDProduct == product.ID && sp.IDSize == size.ID);
+
+                sizeItems.Add(new SizeCountRow
+                {
+                    Sz = size,
+                    Count = existing?.Count ?? 0
+                });
+            }
+
+            SizeList.ItemsSource = sizeItems;
         }
         private void Save_Click(object sender, RoutedEventArgs e)
         {
@@ -83,7 +94,6 @@ namespace WpfAppUP.Pages
             {
                 MessageBox.Show("Введите число, а не текст!");
             }
-            if(Convert.ToInt32(Count1.Text) != selectProduct.SizeProduct.Count)
             if (Convert.ToInt32(Sale.Text) != selectProduct.Sale)
             {
                 selectProduct.Sale = Convert.ToInt32(Sale.Text);
@@ -160,6 +170,34 @@ namespace WpfAppUP.Pages
                     NavigationService.Navigate(new ProductPage());
                 }
             }
+        }
+        private void Back_Click(object sender, RoutedEventArgs e)
+        {
+            MessageHelp.ShowWarning("Продукт не отредактирован!");
+            NavigationService.Navigate(new ProductPage());
+        }
+        public class SizeCountRow : INotifyPropertyChanged
+        {
+            private Size _sz;
+            private int _count;
+
+            public Size Sz
+            {
+                get => _sz;
+                set { _sz = value; OnPropertyChanged(nameof(Sz)); OnPropertyChanged(nameof(SizeName)); }
+            }
+
+            public int Count
+            {
+                get => _count;
+                set { _count = value; OnPropertyChanged(nameof(Count)); }
+            }
+
+            public string SizeName => _sz != null ? _sz.Size1.ToString() : "";
+
+            public event PropertyChangedEventHandler PropertyChanged;
+            protected void OnPropertyChanged(string name) =>
+                PropertyChanged?.Invoke(this, new PropertyChangedEventArgs(name));
         }
     }
 }
