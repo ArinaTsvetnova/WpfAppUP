@@ -78,6 +78,7 @@
       <DependentUpon>Model.tt</DependentUpon>
     </Compile>
     <Compile Include="Models\Ffiltr.cs" />
+    <Compile Include="Models\Foto.cs" />
     <Compile Include="Models\Ssort.cs" />
     <Compile Include="Models\Triggers.cs" />
     <Compile Include="Order.cs">
@@ -85,6 +86,12 @@
     </Compile>
     <Compile Include="OrderProduct.cs">
       <DependentUpon>Model.tt</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\ChangeProductPage.xaml.cs">
+      <DependentUpon>ChangeProductPage.xaml</DependentUpon>
+    </Compile>
+    <Compile Include="Pages\NewProductPage.xaml.cs">
+      <DependentUpon>NewProductPage.xaml</DependentUpon>
     </Compile>
     <Compile Include="Pages\ProductPage.xaml.cs">
       <DependentUpon>ProductPage.xaml</DependentUpon>
@@ -133,6 +140,14 @@
       <SubType>Code</SubType>
     </Compile>
     <Page Include="Pages\AutorizationPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\ChangeProductPage.xaml">
+      <SubType>Designer</SubType>
+      <Generator>MSBuild:Compile</Generator>
+    </Page>
+    <Page Include="Pages\NewProductPage.xaml">
       <SubType>Designer</SubType>
       <Generator>MSBuild:Compile</Generator>
     </Page>

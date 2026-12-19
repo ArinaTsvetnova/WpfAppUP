@@ -1,5 +1,6 @@
 ﻿using System;
 using System.Collections.Generic;
+using System.Data.Entity;
 using System.Linq;
 using System.Text;
 using System.Threading.Tasks;
@@ -21,7 +22,8 @@ namespace WpfAppUP.Pages
     /// </summary>
     public partial class ProductPage : Page
     {
-        List<Product> products = Core.Context.Product.ToList();
+        List<Product> products = Core.Context.Product.Include(p => p.SizeProduct).ToList();
+        public virtual ICollection<SizeProduct> SizeProduct { get; set; }
         public ProductPage()
         {
             InitializeComponent();
@@ -49,7 +51,7 @@ namespace WpfAppUP.Pages
             List<Ffiltr> ffiltr = new List<Ffiltr>()
             {
                 new Ffiltr
-                { Name = "Все товары" },
+                { Name = "Все поставщики" },
                 new Ffiltr
                 { Name = "Kari" },
                 new Ffiltr
@@ -61,51 +63,62 @@ namespace WpfAppUP.Pages
             List.ItemsSource = products;
         }
 
-        private void sort_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        private void ApplyFilters()
         {
+            List<Product> query = products;
 
-            if (sort.SelectedIndex == 0)
+            if (filtr.SelectedIndex == 1)
             {
-                List.ItemsSource = products;
+                query = query.Where(b => b.IDProvider == 1).ToList();
             }
-            else if (sort.SelectedIndex == 1)
+            else if (filtr.SelectedIndex == 2)
             {
-                List.ItemsSource = Core.Context.Product.OrderBy(b => b.SizeProduct.Count).ToList();
+                query = query.Where(b => b.IDProvider == 2).ToList();
+            }
+
+            if (!string.IsNullOrWhiteSpace(search.Text))
+            {
+                string searchText = search.Text.ToLower();
+                query = query.Where(d =>
+                    d.Name.ToLower().Contains(searchText) ||
+                    d.Type.Name.ToLower().Contains(searchText) ||
+                    d.Discription.ToLower().Contains(searchText)).ToList();
+            }
+
+            if (sort.SelectedIndex == 1)
+            {
+                query = query.OrderBy(b => b.SizeProduct.Count).ToList();
             }
             else if (sort.SelectedIndex == 2)
             {
-                List.ItemsSource = Core.Context.Product.OrderByDescending(b => b.SizeProduct.Count).ToList();
+                query = query.OrderByDescending(b => b.SizeProduct.Count).ToList();
             }
+
+            List.ItemsSource = query.ToList();
+        }
+
+        private void sort_SelectionChanged(object sender, SelectionChangedEventArgs e)
+        {
+            ApplyFilters();
         }
 
         private void filtr_SelectionChanged(object sender, SelectionChangedEventArgs e)
         {
-
-            if (filtr.SelectedIndex == 0)
-            {
-                List.ItemsSource = products;
-                return;
-            }
-            else if (filtr.SelectedIndex == 1)
-            {
-                List.ItemsSource = products.Where(b => b.IDProvider == 1).ToList();
-            }
-            else if (filtr.SelectedIndex == 2)
-            {
-                List.ItemsSource = products.Where(b => b.IDProvider == 2).ToList();
-            }
+            ApplyFilters();
         }
 
         private void search_TextChanged(object sender, TextChangedEventArgs e)
         {
+            ApplyFilters();
+        }
+        public int TotalCount
+        {
+            get
+            {
+                if (SizeProduct == null)
+                    return 0;
 
-            if (string.IsNullOrWhiteSpace(search.Text))
-            {
-                List.ItemsSource = products;
-            }
-            else
-            {
-                List.ItemsSource = products.Where(d => d.Name.ToLower().Contains(search.Text.ToLower()) || d.Type.Name.ToLower().Contains(search.Text.ToLower()) || d.Discription.ToLower().Contains(search.Text.ToLower()));
+                return SizeProduct.Sum(s => s.Count);
             }
         }
 
